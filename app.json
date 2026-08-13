@@ -1,0 +1,75 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/login/login",
+    "pages/agreement/privacy/privacy",
+    "pages/agreement/disclaimer/disclaimer",
+    "pages/tools/tools",
+    "pages/my/my",
+    "pages/handoff/handoff",
+    "pages/datecalc/datecalc",
+    "pages/patient/patient"
+  ],
+  "subPackages": [
+    {
+      "root": "packages/formula",
+      "name": "formula",
+      "pages": [
+        "pages/formulas/formulas",
+        "pages/formula/formula"
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/tools/tools": {
+      "network": "all",
+      "packages": [
+        "formula"
+      ]
+    }
+  },
+  "window": {
+    "navigationBarTitleText": "医好记",
+    "navigationBarBackgroundColor": "#f7f9fb",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f9fb",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7a8792",
+    "selectedColor": "#2384c9",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "语音记"
+      },
+      {
+        "pagePath": "pages/tools/tools",
+        "text": "医学计算"
+      },
+      {
+        "pagePath": "pages/handoff/handoff",
+        "text": "交班"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的"
+      }
+    ],
+    "custom": true
+  },
+  "plugins": {
+    "WechatSI": {
+      "version": "0.3.5",
+      "provider": "wx069ba97219f66d99"
+    }
+  },
+  "permission": {
+    "scope.record": {
+      "desc": "用于将医生口述内容转换为文字"
+    }
+  },
+  "style": "v2"
+}

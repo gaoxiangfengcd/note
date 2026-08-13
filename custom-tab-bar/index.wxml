@@ -1,0 +1,65 @@
+<cover-view wx:if="{{!hidden}}" class="tabbar">
+  <cover-view class="tabbar-bg"></cover-view>
+
+  <cover-view class="tab-item {{selected === 0 ? 'active' : ''}}" data-path="{{list[0].pagePath}}" bindtap="switchTab">
+    <cover-view class="tab-icon tab-icon-{{list[0].icon}}">
+  <cover-view class="todo-mark one"></cover-view>
+  <cover-view class="todo-line one"></cover-view>
+  <cover-view class="todo-mark two"></cover-view>
+  <cover-view class="todo-line two"></cover-view>
+  <cover-view class="todo-mark three"></cover-view>
+  <cover-view class="todo-line three"></cover-view>
+  <cover-view class="medical-cross h"></cover-view>
+  <cover-view class="medical-cross v"></cover-view>
+  <cover-view class="file-body"></cover-view>
+  <cover-view class="file-fold"></cover-view>
+  <cover-view class="file-pulse"></cover-view>
+  <cover-view class="user-head"></cover-view>
+  <cover-view class="user-body"></cover-view>
+</cover-view>
+    <cover-view class="tab-text">{{list[0].text}}</cover-view>
+  </cover-view>
+
+  <cover-view class="tab-item {{selected === 1 ? 'active' : ''}}" data-path="{{list[1].pagePath}}" bindtap="switchTab">
+    <cover-view class="tab-icon">{{list[1].icon}}</cover-view>
+    <cover-view class="tab-text">{{list[1].text}}</cover-view>
+  </cover-view>
+
+  <cover-view class="tab-item {{selected === 2 ? 'active' : ''}}" data-path="{{list[2].pagePath}}" bindtap="switchTab">
+    <cover-view class="tab-icon tab-icon-{{list[2].icon}}">
+  <cover-view class="todo-mark one"></cover-view>
+  <cover-view class="todo-line one"></cover-view>
+  <cover-view class="todo-mark two"></cover-view>
+  <cover-view class="todo-line two"></cover-view>
+  <cover-view class="todo-mark three"></cover-view>
+  <cover-view class="todo-line three"></cover-view>
+  <cover-view class="medical-cross h"></cover-view>
+  <cover-view class="medical-cross v"></cover-view>
+  <cover-view class="file-body"></cover-view>
+  <cover-view class="file-fold"></cover-view>
+  <cover-view class="file-pulse"></cover-view>
+  <cover-view class="user-head"></cover-view>
+  <cover-view class="user-body"></cover-view>
+</cover-view>
+    <cover-view class="tab-text">{{list[2].text}}</cover-view>
+  </cover-view>
+
+  <cover-view class="tab-item {{selected === 3 ? 'active' : ''}}" data-path="{{list[3].pagePath}}" bindtap="switchTab">
+    <cover-view class="tab-icon tab-icon-{{list[3].icon}}">
+  <cover-view class="todo-mark one"></cover-view>
+  <cover-view class="todo-line one"></cover-view>
+  <cover-view class="todo-mark two"></cover-view>
+  <cover-view class="todo-line two"></cover-view>
+  <cover-view class="todo-mark three"></cover-view>
+  <cover-view class="todo-line three"></cover-view>
+  <cover-view class="medical-cross h"></cover-view>
+  <cover-view class="medical-cross v"></cover-view>
+  <cover-view class="file-body"></cover-view>
+  <cover-view class="file-fold"></cover-view>
+  <cover-view class="file-pulse"></cover-view>
+  <cover-view class="user-head"></cover-view>
+  <cover-view class="user-body"></cover-view>
+</cover-view>
+    <cover-view class="tab-text">{{list[3].text}}</cover-view>
+  </cover-view>
+</cover-view>

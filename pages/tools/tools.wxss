@@ -1,0 +1,365 @@
+.tools-page {
+  min-height: 100vh;
+  padding: 18rpx 20rpx calc(210rpx + env(safe-area-inset-bottom));
+  background: #eaf1f7;
+  box-sizing: border-box;
+}
+
+.tools-shell {
+  min-height: calc(100vh - 240rpx);
+  overflow: hidden;
+  border-radius: 36rpx 36rpx 0 0;
+  background: #f8fafc;
+  box-shadow: 0 14rpx 34rpx rgba(35, 55, 78, 0.08);
+}
+
+.tools-header {
+  height: 118rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 34rpx;
+  border-bottom: 1rpx solid #e3ebf3;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  min-width: 0;
+}
+
+.title-icon {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14rpx;
+  color: #fff;
+  background: #1f85d0;
+  font-size: 28rpx;
+  line-height: 1;
+}
+
+.tools-title {
+  color: #17283a;
+  font-size: 42rpx;
+  font-weight: 900;
+}
+
+.status-pill {
+  flex: 0 0 auto;
+  height: 42rpx;
+  padding: 0 18rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  border-radius: 999rpx;
+  color: #72849a;
+  background: #eef5fb;
+  font-size: 22rpx;
+  font-weight: 750;
+}
+
+.status-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #27c174;
+}
+
+.tools-tabs {
+  height: 90rpx;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1rpx solid #e3ebf3;
+  background: #fff;
+}
+
+.tab-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #78899c;
+  font-size: 28rpx;
+  font-weight: 850;
+}
+
+.tab-item.active {
+  color: #147bd1;
+}
+
+.tab-item.active::after {
+  content: "";
+  position: absolute;
+  left: 34rpx;
+  right: 34rpx;
+  bottom: 0;
+  height: 6rpx;
+  border-radius: 999rpx;
+  background: #147bd1;
+}
+
+.common-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22rpx;
+  padding: 28rpx;
+}
+
+.formula-card {
+  position: relative;
+  min-height: 132rpx;
+  padding: 30rpx 22rpx 22rpx;
+  border: 1rpx solid #dce7f1;
+  border-radius: 22rpx;
+  background: #fff;
+  box-shadow: 0 10rpx 24rpx rgba(35, 55, 78, 0.07);
+  box-sizing: border-box;
+}
+
+.card-menu {
+  position: absolute;
+  right: 20rpx;
+  top: 18rpx;
+  color: #a9b8c7;
+  font-size: 28rpx;
+  line-height: 1;
+}
+
+.card-title {
+  padding-right: 24rpx;
+  color: #17283a;
+  font-size: 29rpx;
+  font-weight: 900;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  height: 34rpx;
+  margin-top: 16rpx;
+  padding: 0 16rpx;
+  border-radius: 999rpx;
+  color: #7c97ad;
+  background: #eef6fd;
+  font-size: 21rpx;
+  font-weight: 800;
+}
+
+.common-empty {
+  padding: 150rpx 42rpx 120rpx;
+  text-align: center;
+}
+
+.common-empty-title {
+  color: #17283a;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.common-empty-copy {
+  margin-top: 14rpx;
+  color: #7b8da0;
+  font-size: 25rpx;
+  line-height: 1.45;
+}
+
+.common-empty-button {
+  width: auto;
+  height: 70rpx;
+  margin: 30rpx auto 0;
+  padding: 0 30rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14rpx;
+  color: #fff;
+  background: #2384c9;
+  font-size: 25rpx;
+  font-weight: 850;
+  line-height: 70rpx;
+}
+
+.common-empty-button::after {
+  border: 0;
+}
+
+.library-panel {
+  padding: 26rpx 28rpx 34rpx;
+  box-sizing: border-box;
+}
+
+.search-box {
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 0 20rpx;
+  border-radius: 18rpx;
+  background: #fff;
+  border: 1rpx solid #dce7f1;
+  box-sizing: border-box;
+}
+
+.search-icon {
+  color: #8ba0b4;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 70rpx;
+  color: #17283a;
+  font-size: 26rpx;
+}
+
+.search-clear {
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #8ba0b4;
+  background: #eef5fb;
+  font-size: 30rpx;
+  line-height: 1;
+}
+
+.category-scroll {
+  width: 100%;
+  margin-top: 18rpx;
+  white-space: nowrap;
+}
+
+.category-chip {
+  height: 54rpx;
+  margin-right: 12rpx;
+  padding: 0 20rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999rpx;
+  color: #72839a;
+  background: #fff;
+  border: 1rpx solid #dce7f1;
+  font-size: 23rpx;
+  font-weight: 800;
+}
+
+.category-chip.active {
+  color: #fff;
+  background: #2384c9;
+  border-color: #2384c9;
+}
+
+.library-list {
+  height: calc(100vh - 520rpx - env(safe-area-inset-bottom));
+  margin-top: 18rpx;
+}
+
+.library-card {
+  min-height: 116rpx;
+  margin-bottom: 16rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 20rpx;
+  border-radius: 18rpx;
+  border: 1rpx solid #dce7f1;
+  background: #fff;
+  box-shadow: 0 8rpx 18rpx rgba(35, 55, 78, 0.05);
+  box-sizing: border-box;
+}
+
+.library-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.library-name {
+  color: #17283a;
+  font-size: 28rpx;
+  font-weight: 850;
+  line-height: 1.25;
+}
+
+.library-category {
+  margin-top: 8rpx;
+  color: #7b8da0;
+  font-size: 24rpx;
+  line-height: 1.35;
+  font-weight: 750;
+}
+
+.common-button {
+  flex: 0 0 auto;
+  width: 164rpx;
+  height: 56rpx;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999rpx;
+  color: #2a7ed8;
+  background: #fff;
+  border: 2rpx solid #8fbcf3;
+  font-size: 23rpx;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.common-button::after {
+  border: 0;
+}
+
+.common-button.active {
+  color: #2384c9;
+  background: #e8f5fb;
+  border-color: #b8dce8;
+}
+
+.library-empty {
+  padding: 120rpx 24rpx 80rpx;
+  text-align: center;
+}
+
+.empty-title {
+  color: #17283a;
+  font-size: 30rpx;
+  font-weight: 850;
+}
+
+.empty-copy {
+  margin-top: 12rpx;
+  color: #7b8da0;
+  font-size: 24rpx;
+  line-height: 1.4;
+}
+
+.library-button {
+  width: auto;
+  height: 70rpx;
+  margin: 28rpx auto 0;
+  padding: 0 28rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14rpx;
+  color: #fff;
+  background: #2384c9;
+  font-size: 25rpx;
+  font-weight: 800;
+  line-height: 70rpx;
+}

@@ -1,0 +1,51 @@
+.my-page { padding-bottom: calc(220rpx + env(safe-area-inset-bottom)); }
+.my-header { display: flex; align-items: center; gap: 18rpx; min-height: 112rpx; padding: 24rpx 22rpx; border-radius: 16rpx; background: #ffffff; box-shadow: 0 8rpx 22rpx rgba(41,58,74,.06); box-sizing: border-box; }
+.avatar { width: 92rpx; height: 92rpx; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1rpx solid #eef2f6; color: #1f2d3d; background: #fff; font-size: 40rpx; font-weight: 800; overflow: hidden; flex-shrink: 0; box-sizing: border-box; }
+.avatar-photo { width: 92rpx; height: 92rpx; border-radius: 50%; }
+.user-main { flex: 1; min-width: 0; overflow: hidden; }
+.user-name { color: #14243a; font-size: 32rpx; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260rpx; }
+.user-subtitle { margin-top: 8rpx; color: #718091; font-size: 24rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-actions { display: flex; align-items: center; gap: 10rpx; flex-shrink: 0; }
+.edit-profile-button { height: 52rpx; display: flex; align-items: center; justify-content: center; border-radius: 8rpx; color: #2384c9; background: #eaf5fc; font-size: 24rpx; font-weight: 700; padding: 0 22rpx; line-height: 52rpx; white-space: nowrap; }
+.logout-button { height: 52rpx; display: flex; align-items: center; justify-content: center; border-radius: 8rpx; color: #d14343; background: #fff1f1; font-size: 24rpx; font-weight: 700; padding: 0 22rpx; line-height: 52rpx; white-space: nowrap; }
+.section-card { margin-top: 22rpx; padding: 22rpx; border-radius: 16rpx; background: #fff; box-shadow: 0 8rpx 22rpx rgba(41,58,74,.06); }
+.section-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18rpx; }
+.section-title { margin-bottom: 18rpx; color: #1c2733; font-size: 30rpx; font-weight: 800; }
+.section-count { color: #7b8794; font-size: 24rpx; }
+.menu-list { margin-top: 28rpx; display: flex; flex-direction: column; gap: 18rpx; }
+.menu-card { min-height: 124rpx; display: flex; align-items: center; gap: 30rpx; padding: 0 34rpx; border-radius: 28rpx; background: #f7f9fc; box-sizing: border-box; }
+.menu-icon { width: 62rpx; height: 62rpx; display: flex; align-items: center; justify-content: center; color: #2f7df6; background: transparent; font-size: 42rpx; font-weight: 900; flex-shrink: 0; }
+.menu-name { flex: 1; min-width: 0; color: #17283a; font-size: 34rpx; font-weight: 850; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.menu-arrow { color: #2f7df6; font-size: 68rpx; font-weight: 500; line-height: 1; flex-shrink: 0; }
+.formula-main { flex: 1; min-width: 0; }
+.formula-name { color: #1c2733; font-size: 28rpx; font-weight: 750; }
+.formula-summary { margin-top: 10rpx; color: #72808c; font-size: 23rpx; line-height: 1.4; }
+.favorites-card { padding-bottom: 8rpx; }
+.empty-favorites { padding: 34rpx 0 18rpx; color: #8792a0; font-size: 26rpx; text-align: center; }
+.feedback-mask { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: flex-end; background: rgba(15,28,42,.38); }
+.feedback-panel { width: 100%; padding: 28rpx 28rpx calc(32rpx + env(safe-area-inset-bottom)); border-radius: 24rpx 24rpx 0 0; background: #fff; }
+.shortcut-panel { width: 100%; padding: 30rpx 34rpx calc(36rpx + env(safe-area-inset-bottom)); border-radius: 24rpx 24rpx 0 0; background: #fff; box-sizing: border-box; }
+.shortcut-hero { width: 104rpx; height: 104rpx; margin: 26rpx auto 18rpx; display: flex; align-items: center; justify-content: center; border-radius: 26rpx; color: #fff; background: #2384c9; font-size: 46rpx; font-weight: 850; box-shadow: 0 10rpx 24rpx rgba(35,132,201,.26); }
+.shortcut-copy { color: #526171; font-size: 26rpx; line-height: 1.55; text-align: center; }
+.shortcut-steps { margin-top: 24rpx; border-radius: 16rpx; background: #f6fbff; padding: 8rpx 18rpx; }
+.shortcut-step { min-height: 70rpx; display: flex; align-items: center; gap: 16rpx; color: #263445; font-size: 27rpx; font-weight: 650; border-bottom: 1rpx solid #e4eef7; }
+.shortcut-step:last-child { border-bottom: 0; }
+.shortcut-step text { width: 36rpx; height: 36rpx; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #2384c9; background: #eaf5fc; font-size: 22rpx; font-weight: 850; flex-shrink: 0; }
+.shortcut-ok { margin-top: 24rpx; width: 100%; }
+.feedback-title { color: #14243a; font-size: 32rpx; font-weight: 800; text-align: center; }
+.feedback-input { width: 100%; height: 220rpx; margin-top: 24rpx; padding: 20rpx; border-radius: 12rpx; background: #f5f8fb; color: #1c2733; font-size: 28rpx; line-height: 1.45; }
+.feedback-actions { display: flex; gap: 18rpx; margin-top: 22rpx; }
+.ghost-button, .primary-button { flex: 1; height: 82rpx; display: flex; align-items: center; justify-content: center; border-radius: 12rpx; font-size: 29rpx; font-weight: 750; }
+.ghost-button { color: #647789; background: #eef3f7; }
+.primary-button { color: #fff; background: #2384c9; }
+
+.profile-panel { width: 100%; padding: 30rpx 28rpx calc(34rpx + env(safe-area-inset-bottom)); border-radius: 24rpx 24rpx 0 0; background: #fff; }
+.profile-preview { width: 120rpx; height: 120rpx; margin: 28rpx auto 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1rpx solid #eef2f6; color: #1f2d3d; background: #fff; font-size: 46rpx; font-weight: 800; overflow: hidden; box-sizing: border-box; }
+.profile-preview-photo { width: 120rpx; height: 120rpx; border-radius: 50%; }
+.profile-input { height: 82rpx; margin-top: 24rpx; padding: 0 22rpx; border-radius: 12rpx; background: #f5f8fb; color: #14243a; font-size: 28rpx; text-align: center; }
+.profile-section-label { margin-top: 24rpx; color: #526171; font-size: 24rpx; font-weight: 750; }
+.template-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14rpx; margin-top: 14rpx; max-height: 520rpx; overflow-y: auto; }
+.template-item { min-width: 0; padding: 18rpx 6rpx 14rpx; border-radius: 18rpx; border: 2rpx solid transparent; background: #f6f9fc; }
+.template-item.active { border-color: rgba(35,132,201,.45); background: #eaf5fc; }
+.template-avatar { width: 70rpx; height: 70rpx; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: #1f2d3d; font-size: 42rpx; font-weight: 800; overflow: hidden; }
+.template-name { margin-top: 8rpx; color: #263445; font-size: 21rpx; font-weight: 750; line-height: 1.2; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

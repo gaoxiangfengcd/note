@@ -1,0 +1,88 @@
+<view class="safe-page my-page">
+  <view class="my-header">
+    <view class="avatar">
+      <image wx:if="{{avatarUrl}}" class="avatar-photo" src="{{avatarUrl}}" mode="aspectFill" />
+      <text wx:else>{{avatarInitial}}</text>
+    </view>
+    <view class="user-main">
+      <view class="user-name">{{userName}}</view>
+      <view class="user-subtitle">医好记账号</view>
+    </view>
+    <view class="header-actions">
+      <view class="edit-profile-button" bindtap="showProfileEditor">编辑</view>
+      <view class="logout-button" bindtap="logout">登出</view>
+    </view>
+  </view>
+
+  <view class="menu-list">
+    <view class="menu-card" bindtap="callContact">
+      <view class="menu-icon">☎</view>
+      <view class="menu-name">联系我们</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-card" bindtap="showFeedback">
+      <view class="menu-icon">●</view>
+      <view class="menu-name">反馈信息</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-card" bindtap="openDateCalculator">
+      <view class="menu-icon">▦</view>
+      <view class="menu-name">其他小工具</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-card" bindtap="showDesktopGuide">
+      <view class="menu-icon">□</view>
+      <view class="menu-name">添加到桌面</view>
+      <view class="menu-arrow">›</view>
+    </view>
+  </view>
+
+  <view wx:if="{{profileVisible}}" class="feedback-mask" bindtap="hideProfileEditor">
+    <view class="profile-panel" catchtap="noop">
+      <view class="feedback-title">编辑资料</view>
+      <view class="profile-preview">
+        <image wx:if="{{editAvatarUrl}}" class="profile-preview-photo" src="{{editAvatarUrl}}" mode="aspectFill" />
+        <text wx:else>{{editAvatarText}}</text>
+      </view>
+      <input class="profile-input" placeholder="输入昵称" value="{{editNickName}}" bindinput="onEditNickNameInput" maxlength="12" />
+      <view class="profile-section-label">推荐头像/昵称</view>
+      <view class="template-grid">
+        <view wx:for="{{avatarTemplates}}" wx:key="id" class="template-item {{item.id === selectedAvatarTemplate ? 'active' : ''}}" data-id="{{item.id}}" bindtap="chooseAvatarTemplate">
+          <view class="template-avatar">
+<text>{{item.avatarText}}</text>
+          </view>
+          <view class="template-name">{{item.name}}</view>
+        </view>
+      </view>
+      <view class="feedback-actions">
+        <button class="ghost-button" bindtap="hideProfileEditor">取消</button>
+        <button class="primary-button" bindtap="saveProfile">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{shortcutVisible}}" class="feedback-mask" bindtap="hideDesktopGuide">
+    <view class="shortcut-panel" catchtap="noop">
+      <view class="feedback-title">添加到桌面</view>
+      <view class="shortcut-hero">医</view>
+      <view class="shortcut-copy">微信暂时不允许小程序直接替你创建桌面快捷方式，请按下面步骤操作。</view>
+      <view class="shortcut-steps">
+        <view class="shortcut-step"><text>1</text><view>点击右上角「···」菜单</view></view>
+        <view class="shortcut-step"><text>2</text><view>选择「添加到桌面」</view></view>
+        <view class="shortcut-step"><text>3</text><view>回到手机桌面即可看到医好记</view></view>
+      </view>
+      <button class="primary-button shortcut-ok" bindtap="hideDesktopGuide">知道了</button>
+    </view>
+  </view>
+
+  <view wx:if="{{feedbackVisible}}" class="feedback-mask" bindtap="hideFeedback">
+    <view class="feedback-panel" catchtap="noop">
+      <view class="feedback-title">反馈信息</view>
+      <textarea class="feedback-input" placeholder="请输入你的反馈" value="{{feedbackText}}" bindinput="onFeedbackInput" maxlength="300" />
+      <view class="feedback-actions">
+        <button class="ghost-button" bindtap="hideFeedback">取消</button>
+        <button class="primary-button" bindtap="submitFeedback">提交</button>
+      </view>
+    </view>
+  </view>
+</view>

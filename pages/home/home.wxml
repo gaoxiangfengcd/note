@@ -1,0 +1,193 @@
+<view class="safe-page home">
+  <view class="topbar">
+    <view class="topbar-copy">
+      <view class="title">医好记</view>
+      <view class="subtitle">
+        <text>决策归你，记事归我</text>
+        <text>一人一单，释放大脑</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="summary">
+    <view class="glass-card blue {{activeFilter === 'past' ? 'active' : ''}}" data-filter="past" bindtap="selectFilter">
+      <text class="glass-number">{{stats.pastCount}}</text>
+      <text class="glass-label">历史</text>
+    </view>
+    <view class="glass-card green {{activeFilter === 'today' ? 'active' : ''}}" data-filter="today" bindtap="selectFilter">
+      <text class="glass-number">{{stats.todayCount}}</text>
+      <text class="glass-label">今天</text>
+    </view>
+    <view class="glass-card cyan {{activeFilter === 'future' ? 'active' : ''}}" data-filter="future" bindtap="selectFilter">
+      <text class="glass-number">{{stats.futureCount}}</text>
+      <text class="glass-label">未来</text>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="section-title">{{activeFilter === 'urgent' ? '紧急待办' : '待办详情'}}</view>
+    <button class="add-todo-button" bindtap="showAddTodo">＋ 待办</button>
+  </view>
+
+  <block wx:if="{{todoItems.length}}">
+    <view class="todo-timeline">
+      <view class="timeline-group" wx:for="{{todoGroups}}" wx:for-item="group" wx:key="key">
+        <view class="timeline-axis">
+          <view class="timeline-node"></view>
+        </view>
+        <view class="timeline-body">
+          <view class="timeline-head">
+            <text class="timeline-label">{{group.label}}</text>
+            <text class="timeline-count">({{group.count}})</text>
+          </view>
+          <view class="timeline-cards">
+            <view
+              wx:for="{{group.items}}"
+              wx:for-item="item"
+              wx:key="id"
+              wx:if="{{!item.hiddenByBedCollapse}}"
+              id="todo-{{item.idText}}"
+              class="tl-card {{item.done ? 'done' : ''}} {{item.bedChild ? 'bed-child' : ''}} {{item.showBed ? 'has-bed-head-card' : ''}} {{item.bedGroupLast ? 'bed-group-last' : ''}} {{item.idText === highlightedTodoId ? 'fresh-todo' : ''}}"
+              data-id="{{item.id}}"
+              bindtap="startEditTodo"
+            >
+              <view wx:if="{{item.showBed}}" class="tl-bed-head">
+                <text class="tl-bed">{{item.bedNo}}床</text>
+                <text wx:if="{{item.canToggleBed}}" class="tl-bed-count">{{item.bedGroupCount}}项</text>
+                <view wx:if="{{item.canToggleBed}}" class="tl-bed-toggle" data-bed-key="{{item.bedGroupKey}}" catchtap="toggleBedTodos">{{item.collapsed ? "展开" : "收起"}}</view>
+              </view>
+              <view class="tl-row">
+                <view class="tl-check-zone" data-id="{{item.id}}" catchtap="toggleDone">
+                  <view class="tl-check {{item.done ? 'checked' : ''}}"></view>
+                </view>
+                <view class="tl-content">
+                  <text class="tl-title">{{item.title}}</text>
+                </view>
+                <view class="tl-delete" data-id="{{item.id}}" catchtap="deleteTodo">🗑</view>
+                <view class="tl-arrow">›</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="empty">
+    <view class="empty-title">暂无待办</view>
+    <view class="empty-copy">点击底部说话，或点“＋ 待办”快速记录。</view>
+  </view>
+
+  <view wx:if="{{todoSheetVisible}}" class="sheet-mask" bindtap="hideTodoSheet">
+    <view class="sheet todo-sheet" catchtap="noop">
+      <view class="sheet-header">
+        <view class="sheet-title sheet-title-center">{{editingTodoId ? '编辑待办' : '新增待办'}}</view>
+        <view class="sheet-close" bindtap="hideTodoSheet">✕</view>
+      </view>
+      <input class="field" placeholder="床位，例如 3" value="{{todoDraft.bedNo}}" data-key="bedNo" bindinput="onTodoDraftInput" cursor-spacing="180" />
+      <view class="time-row">
+        <view class="time-picker date-picker" bindtap="openDatePicker">
+          <view class="picker-field">
+            <text class="{{todoDraft.dueDate ? 'time-value' : 'time-placeholder'}}">{{todoDraft.dueDateText}}</text>
+          </view>
+        </view>
+        <view class="time-picker" bindtap="openTimePicker">
+  <view class="picker-field">
+            <text class="{{todoDraft.dueTime ? 'time-value' : 'time-placeholder'}}">{{todoDraft.dueTimeText}}</text>
+          </view>
+        </view>
+        <button wx:if="{{todoDraft.dueDate || todoDraft.dueTime}}" class="clear-time-button" bindtap="clearTodoDateTime">清除</button>
+      </view>
+      <textarea class="todo-field" placeholder="待办内容" maxlength="120" value="{{todoDraft.title}}" data-key="title" bindinput="onTodoDraftInput" cursor-spacing="220" />
+      <view class="priority-row sheet-priority-row">
+        <button
+          wx:for="{{priorities}}"
+          wx:key="value"
+          class="priority-chip {{todoDraft.priority === item.value ? 'active ' + item.value : ''}}"
+          data-value="{{item.value}}"
+          bindtap="selectTodoPriority"
+        >
+          {{item.label}}
+        </button>
+      </view>
+      <view class="sheet-actions sheet-actions-todo">
+        <button class="ghost-button ghost-button-lg" bindtap="hideTodoSheet">取消</button>
+        <button class="primary-button primary-button-lg" bindtap="saveTodo">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{addingPatient}}" class="sheet-mask" bindtap="hideAddPatient">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">{{editingPatientId ? '编辑床位' : '新增床位'}}</view>
+      <input class="field" placeholder="床号，例如 12" value="{{draft.bedNo}}" data-key="bedNo" bindinput="onDraftInput" cursor-spacing="180" />
+      <input class="field" placeholder="患者称呼，例如 张先生" value="{{draft.name}}" data-key="name" bindinput="onDraftInput" cursor-spacing="180" />
+      <input class="field" placeholder="诊断/备注，可选" value="{{draft.diagnosis}}" data-key="diagnosis" bindinput="onDraftInput" cursor-spacing="180" />
+      <view class="sheet-actions">
+        <button class="ghost-button" bindtap="hideAddPatient">取消</button>
+        <button class="primary-button" bindtap="confirmAddPatient">{{editingPatientId ? '保存' : '添加'}}</button>
+      </view>
+    </view>
+  </view>
+
+  <view
+    class="floating-voice-button {{voiceListening ? 'recording' : ''}}"
+    bindtouchstart="handleVoiceTouchStart"
+    bindtouchend="handleVoiceTouchEnd"
+    bindtouchcancel="handleVoiceTouchCancel"
+    bindtap="handleVoiceTap"
+  >
+    <image class="floating-voice-icon" src="/assets/voice-record-icon.png" mode="aspectFit"></image>
+  </view>
+
+  <view wx:if="{{voiceListening}}" class="voice-mask" catchtap="noop">
+    <view class="voice-panel">
+      <view class="voice-title">{{voiceStatusText}}</view>
+      <view class="voice-waves">
+        <view class="voice-wave one"></view>
+        <view class="voice-wave two"></view>
+        <view class="voice-wave three"></view>
+        <view class="voice-wave four"></view>
+        <view class="voice-wave five"></view>
+      </view>
+      <view class="voice-result">{{voiceRecognizedText || '松开后自动转成待办'}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{datePickerVisible}}" class="dp-mask" bindtap="cancelDatePicker">
+    <view class="dp-panel" catchtap="noop">
+      <view class="dp-header">
+        <text class="dp-cancel" bindtap="cancelDatePicker">取消</text>
+        <text class="dp-confirm" bindtap="confirmDatePicker">确定</text>
+      </view>
+      <picker-view class="dp-picker" indicator-class="dp-indicator" value="{{datePickerIndex}}" bindchange="onDatePickerChange">
+        <picker-view-column>
+          <view class="dp-item" wx:for="{{datePickerYears}}" wx:key="*this">{{item}}年</view>
+        </picker-view-column>
+        <picker-view-column>
+          <view class="dp-item" wx:for="{{datePickerMonths}}" wx:key="*this">{{item}}月</view>
+        </picker-view-column>
+        <picker-view-column>
+          <view class="dp-item" wx:for="{{datePickerDays}}" wx:key="*this">{{item}}日</view>
+        </picker-view-column>
+      </picker-view>
+    </view>
+  </view>
+
+  <view wx:if="{{timePickerVisible}}" class="dp-mask" bindtap="cancelTimePicker">
+    <view class="dp-panel" catchtap="noop">
+      <view class="dp-header">
+        <text class="dp-cancel" bindtap="cancelTimePicker">取消</text>
+        <text class="dp-confirm" bindtap="confirmTimePicker">确定</text>
+      </view>
+      <picker-view class="dp-picker" indicator-class="dp-indicator" value="{{timePickerIndex}}" bindchange="onTimePickerChange">
+        <picker-view-column>
+          <view class="dp-item" wx:for="{{timePickerHours}}" wx:key="*this">{{item}}时</view>
+        </picker-view-column>
+        <picker-view-column>
+          <view class="dp-item" wx:for="{{timePickerMinutes}}" wx:key="*this">{{item}}分</view>
+        </picker-view-column>
+      </picker-view>
+    </view>
+  </view>
+</view>

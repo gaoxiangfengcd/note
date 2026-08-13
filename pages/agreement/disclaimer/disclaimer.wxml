@@ -1,0 +1,29 @@
+<scroll-view class="agreement-page" scroll-y="true">
+  <view class="title">医好记免责声明</view>
+  <view class="date">更新日期：2026年7月14日</view>
+
+  <view class="section">
+    <view class="section-title">一、工具定位</view>
+    <view class="paragraph">医好记是面向临床工作场景的记录与计算辅助工具，用于帮助用户整理待办、语音记录和常用医学公式，不构成诊疗建议、处方建议或医疗决策依据。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">二、结果核对</view>
+    <view class="paragraph">语音识别、日期床位提取和医学公式计算可能存在识别误差、录入误差或计算偏差。用户应结合专业判断、原始资料和所在机构规范进行核对。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">三、医疗责任</view>
+    <view class="paragraph">任何诊疗、护理、检查、用药或处置决策均应由具备相应资质的医务人员根据患者具体情况作出。因未核对或误用本工具信息造成的风险，由使用者自行承担。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">四、数据录入责任</view>
+    <view class="paragraph">用户应遵守法律法规和所在机构数据管理制度，避免录入不必要的患者身份信息或其他敏感信息，并妥善保管登录设备。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">五、服务变化</view>
+    <view class="paragraph">我们可能根据产品迭代、平台规则或安全要求调整部分功能。重要变更会尽量在小程序内提示。</view>
+  </view>
+</scroll-view>

@@ -1,0 +1,68 @@
+<view class="safe-page tools-page">
+  <view class="tools-shell">
+    <view class="tools-header">
+      <view class="title-row">
+        <view class="title-icon">❤</view>
+        <view class="tools-title">医学计算</view>
+      </view>
+      <view class="status-pill">
+        <view class="status-dot"></view>
+        <text>已连接</text>
+      </view>
+    </view>
+
+    <view class="tools-tabs">
+      <view class="tab-item {{activeTab === 'common' ? 'active' : ''}}" data-tab="common" bindtap="switchTab">我的常用</view>
+      <view class="tab-item {{activeTab === 'library' ? 'active' : ''}}" data-tab="library" bindtap="switchTab">公式库</view>
+    </view>
+
+    <view wx:if="{{activeTab === 'common'}}">
+      <view wx:if="{{commonItems.length}}" class="common-grid">
+        <view wx:for="{{commonItems}}" wx:key="id" class="formula-card" data-id="{{item.id}}" bindtap="openFormula">
+          <view class="card-menu">☰</view>
+          <view class="card-title">{{item.name}}</view>
+          <view class="card-tag">{{item.category}}</view>
+        </view>
+      </view>
+      <view wx:else class="common-empty">
+        <view class="common-empty-title">还没有常用公式</view>
+        <view class="common-empty-copy">可在公式库中点击“添加到常用”，把高频公式放到这里。</view>
+        <button class="common-empty-button" data-tab="library" bindtap="switchTab">去公式库添加</button>
+      </view>
+    </view>
+
+    <view wx:else class="library-panel">
+      <view class="search-box">
+        <text class="search-icon">⌕</text>
+        <input class="search-input" placeholder="搜索公式、科室或关键词" value="{{searchKeyword}}" bindinput="onSearchInput" />
+        <view wx:if="{{searchKeyword}}" class="search-clear" bindtap="clearSearch">×</view>
+      </view>
+
+      <scroll-view class="category-scroll" scroll-x>
+        <view
+          wx:for="{{categories}}"
+          wx:key="*this"
+          class="category-chip {{activeCategory === item ? 'active' : ''}}"
+          data-name="{{item}}"
+          bindtap="selectCategory"
+        >{{item}}</view>
+      </scroll-view>
+
+      <scroll-view class="library-list" scroll-y>
+        <block wx:if="{{libraryItems.length}}">
+          <view wx:for="{{libraryItems}}" wx:key="id" class="library-card" data-id="{{item.id}}" bindtap="openFormula">
+            <view class="library-main">
+              <view class="library-name">{{item.name}}</view>
+              <view class="library-category">{{item.category}}</view>
+            </view>
+            <button class="common-button {{item.isCommon ? 'active' : ''}}" data-id="{{item.id}}" catchtap="toggleCommon">{{item.isCommon ? '已常用' : '+ 添加到常用'}}</button>
+          </view>
+        </block>
+        <view wx:else class="library-empty">
+          <view class="empty-title">未找到相关公式</view>
+          <view class="empty-copy">换个关键词或取消科室筛选试试</view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

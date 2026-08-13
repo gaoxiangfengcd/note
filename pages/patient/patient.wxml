@@ -1,0 +1,118 @@
+<view class="safe-page patient-page">
+  <view class="patient-header">
+    <view class="bed-badge">床 {{patient.bedNo}}</view>
+    <view class="patient-info">
+      <view class="patient-name">{{patient.name}}</view>
+      <view class="diagnosis">{{patient.diagnosis || '未填写诊断/备注'}}</view>
+    </view>
+  </view>
+
+  <view class="input-panel">
+    <input
+      class="time-input"
+      placeholder="时间，可选，例如 18:00"
+      value="{{dueTimeDraft}}"
+      bindinput="onDueTimeInput"
+    />
+    <textarea
+      class="todo-input"
+      placeholder="记录一条待办，例如：18:00 复查血钾"
+      maxlength="120"
+      value="{{todoDraft}}"
+      bindinput="onTodoInput"
+    />
+  </view>
+
+  <view class="todo-actions">
+    <view class="priority-row">
+      <button
+        wx:for="{{priorities}}"
+        wx:key="value"
+        class="priority-chip {{priorityDraft === item.value ? 'active ' + item.value : ''}}"
+        data-value="{{item.value}}"
+        bindtap="selectPriority"
+      >
+        {{item.label}}
+      </button>
+    </view>
+    <view class="add-action">
+      <button class="add-button" bindtap="addTodo">添加待办</button>
+    </view>
+  </view>
+
+  <view class="list-title">待办事项</view>
+
+  <view class="todo-list">
+    <view
+      wx:for="{{patient.todos}}"
+      wx:key="id"
+      class="todo-card {{item.done ? 'done' : ''}} {{draggingId === item.id ? 'dragging' : ''}}"
+    >
+      <view
+        class="drag-handle"
+        data-index="{{index}}"
+        catchtouchstart="dragStart"
+        catchtouchmove="dragMove"
+        catchtouchend="dragEnd"
+      >
+        ≡
+      </view>
+      <view class="todo-main">
+        <view class="todo-priority {{item.priority}}">
+          <text class="priority-dot {{item.priority}}"></text>
+          <text>{{item.priorityText}}</text>
+        </view>
+        <view wx:if="{{item.dueTime}}" class="todo-time">{{item.dueTime}}</view>
+        <view class="todo-title">{{item.title}}</view>
+      </view>
+      <view class="todo-side">
+        <view class="edit-button" data-id="{{item.id}}" catchtap="startEditTodo">✎</view>
+        <button
+          class="done-button {{item.done ? 'checked' : ''}}"
+          data-id="{{item.id}}"
+          catchtap="toggleDone"
+        >
+          ✓
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!patient.todos.length}}" class="empty">
+    <view class="empty-title">暂无待办</view>
+    <view class="empty-copy">把查房、检查、复核和交班事项先记下来。</view>
+  </view>
+
+  <view wx:if="{{editingTodoId}}" class="edit-mask" catchtap="cancelEditTodo">
+    <view class="edit-sheet" catchtap="noop">
+      <view class="edit-title">编辑待办</view>
+      <textarea
+        class="edit-input"
+        maxlength="120"
+        value="{{editDraft}}"
+        bindinput="onEditInput"
+      />
+      <input
+        class="edit-time-input"
+        placeholder="时间，可选，例如 18:00"
+        value="{{editDueTimeDraft}}"
+        bindinput="onEditDueTimeInput"
+      />
+      <view class="edit-priority-row">
+        <button
+          wx:for="{{priorities}}"
+          wx:key="value"
+          class="priority-chip {{editPriorityDraft === item.value ? 'active ' + item.value : ''}}"
+          data-value="{{item.value}}"
+          bindtap="selectEditPriority"
+        >
+          {{item.label}}
+        </button>
+      </view>
+      <view class="edit-actions">
+        <button class="cancel-button" bindtap="cancelEditTodo">取消</button>
+        <button class="save-button" bindtap="saveEditTodo">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,64 @@
+<view wx:if="{{!posterVisible}}" class="safe-page handoff-page">
+  <view class="handoff-head">
+    <view>
+      <view class="handoff-title">交班</view>
+      <view class="handoff-subtitle">勾选需要交接的待办，生成交班记录海报。</view>
+    </view>
+    <view class="selected-count">{{selectedCount}} 项</view>
+  </view>
+
+  <view class="toolbar">
+    <button class="tool-button" bindtap="selectAll">全选</button>
+    <button class="tool-button ghost" bindtap="clearSelected">清空</button>
+  </view>
+
+  <view wx:if="{{todos.length}}" class="group-list">
+    <view wx:for="{{todoGroups}}" wx:for-item="group" wx:key="key" class="bed-group">
+      <view class="group-head" data-key="{{group.key}}" bindtap="toggleGroup">
+        <view class="group-bed">{{group.bedText}}</view>
+        <view class="group-meta">{{group.selectedCount}}/{{group.count}} 项</view>
+        <view class="group-toggle">{{group.collapsed ? '展开' : '收起'}}</view>
+      </view>
+      <view class="todo-list">
+        <view wx:for="{{group.visibleItems}}" wx:for-item="item" wx:key="id" class="handoff-card {{selectedMap[item.idText] ? 'active' : ''}}" data-id="{{item.idText}}" bindtap="toggleTodo">
+          <view class="check {{selectedMap[item.idText] ? 'checked' : ''}}"></view>
+          <view class="todo-main">
+            <view class="todo-title">{{item.title}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">
+    <view class="empty-title">暂无可交班待办</view>
+    <view class="empty-copy">未完成待办会出现在这里。</view>
+  </view>
+
+  <view class="bottom-action">
+    <button class="generate-button {{generating ? 'loading' : ''}}" loading="{{generating}}" disabled="{{generating}}" bindtap="generatePoster">{{generating ? '生成中' : '生成交班记录'}}</button>
+  </view>
+
+</view>
+
+<view wx:else class="poster-page">
+  <view class="poster-nav">
+    <button class="poster-nav-button" bindtap="closePoster">返回</button>
+    <button class="poster-nav-button home" bindtap="goHome">主页</button>
+  </view>
+  <view class="poster-topbar">
+    <view class="poster-title">交班页预览</view>
+    <view class="poster-date">{{posterDateText}}</view>
+  </view>
+  <scroll-view class="poster-scroll" scroll-y>
+    <view class="poster-card">
+      <canvas class="poster-canvas" canvas-id="handoffPoster" style="width: {{posterWidth}}px; height: {{posterHeight}}px;"></canvas>
+      <view wx:if="{{generating}}" class="poster-loading">生成中...</view>
+    </view>
+  </scroll-view>
+  <view class="poster-actions">
+    <button class="poster-button save" bindtap="savePoster">保存图片</button>
+    <button class="poster-button share" bindtap="sharePoster">分享</button>
+  </view>
+  <view class="poster-tip">内容较多时可上下滑动查看完整交班图</view>
+</view>

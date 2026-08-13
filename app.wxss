@@ -1,0 +1,47 @@
+page {
+  min-height: 100%;
+  background: linear-gradient(180deg, #f5f9ff 0%, #e6efff 45%, #dbe8ff 100%);
+  background-attachment: fixed;
+  color: #14243a;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+view,
+text,
+button,
+input,
+textarea {
+  box-sizing: border-box;
+}
+
+button {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  line-height: 1;
+  background: transparent;
+}
+
+button::after {
+  border: 0;
+}
+
+.safe-page {
+  min-height: 100vh;
+  padding: 28rpx;
+  padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
+}
+
+.muted {
+  color: #75808a;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 40rpx;
+  padding: 0 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+}

@@ -1,0 +1,75 @@
+<view class="safe-page fml-page">
+  <view class="fml-header">
+    <view class="fml-title">公式库</view>
+    <view class="fml-sub">按科室浏览或搜索全部医学公式</view>
+  </view>
+
+  <view class="fml-search-bar">
+    <view class="fml-search-input-wrap">
+      <text class="fml-search-icon">⌕</text>
+      <input
+        class="fml-search-input"
+        placeholder="搜索公式、科室或关键词"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        confirm-type="search"
+      />
+      <view wx:if="{{keyword}}" class="fml-search-clear" bindtap="clearKeyword">×</view>
+    </view>
+  </view>
+
+  <scroll-view wx:if="{{!keyword && !specialMode}}" class="fml-cat-scroll" scroll-x>
+    <view
+      wx:for="{{categories}}"
+      wx:key="*this"
+      class="fml-cat {{activeCategory === item ? 'active' : ''}}"
+      data-name="{{item}}"
+      bindtap="selectCategory"
+    >{{item}}</view>
+  </scroll-view>
+
+  <scroll-view class="fml-list" scroll-y>
+    <block wx:if="{{keyword}}">
+      <block wx:if="{{searchResults.length}}">
+        <view wx:for="{{searchResults}}" wx:key="id" class="formula-row" data-id="{{item.id}}" bindtap="openFormula">
+          <view class="formula-main">
+            <view class="formula-name">{{item.name}}</view>
+            <view class="formula-category">{{item.category}}</view>
+          </view>
+          <button class="common-button {{item.isCommon ? 'active' : ''}}" data-id="{{item.id}}" catchtap="toggleCommon">{{item.isCommon ? '已常用' : '+ 添加到常用'}}</button>
+        </view>
+      </block>
+      <view wx:else class="fml-empty">未找到相关公式</view>
+    </block>
+
+    <block wx:elif="{{specialMode}}">
+      <view class="section-title">{{specialTitle}}</view>
+      <block wx:if="{{specialItems.length}}">
+        <view wx:for="{{specialItems}}" wx:key="id" class="formula-row" data-id="{{item.id}}" bindtap="openFormula">
+          <view class="formula-main">
+            <view class="formula-name">{{item.name}}</view>
+            <view class="formula-category">{{item.category}}</view>
+          </view>
+          <button class="common-button {{item.isCommon ? 'active' : ''}}" data-id="{{item.id}}" catchtap="toggleCommon">{{item.isCommon ? '已常用' : '+ 添加到常用'}}</button>
+        </view>
+      </block>
+      <view wx:else class="fml-empty">暂无收藏公式</view>
+    </block>
+
+    <block wx:else>
+      <block wx:if="{{groups.length}}">
+        <view wx:for="{{groups}}" wx:key="letter" wx:for-item="group">
+          <view class="section-title">{{group.letter}}</view>
+          <view wx:for="{{group.items}}" wx:key="id" wx:for-item="item" class="formula-row" data-id="{{item.id}}" bindtap="openFormula">
+            <view class="formula-main">
+              <view class="formula-name">{{item.name}}</view>
+              <view class="formula-category">{{item.category}}</view>
+            </view>
+            <button class="common-button {{item.isCommon ? 'active' : ''}}" data-id="{{item.id}}" catchtap="toggleCommon">{{item.isCommon ? '已常用' : '+ 添加到常用'}}</button>
+          </view>
+        </view>
+      </block>
+      <view wx:else class="fml-empty">未找到相关公式</view>
+    </block>
+  </scroll-view>
+</view>

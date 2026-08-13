@@ -1,0 +1,36 @@
+<view class="safe-page date-page">
+  <view class="hero">
+    <view>
+      <view class="hero-title">时间计算</view>
+      <view class="hero-copy">选择开始日期，输入增加天数，快速得到目标日期。</view>
+    </view>
+  </view>
+
+  <view class="calc-panel">
+    <view class="field-label">开始日期</view>
+    <picker mode="date" value="{{startDate}}" bindchange="onDateChange">
+      <view class="date-field">
+        <text>{{startDate}}</text>
+        <text class="field-arrow">›</text>
+      </view>
+    </picker>
+
+    <view class="field-label days-label">增加天数</view>
+    <input
+      class="days-input"
+      type="number"
+      maxlength="5"
+      placeholder="例如 7"
+      value="{{days}}"
+      bindinput="onDaysInput"
+    />
+
+    <button class="calculate-button" bindtap="calculateDate">确定</button>
+  </view>
+
+  <view wx:if="{{resultDate}}" class="result-panel">
+    <view class="result-label">计算结果</view>
+    <view class="result-date">{{resultDate}}</view>
+    <view class="result-copy">{{startDate}} 增加 {{days}} 天后</view>
+  </view>
+</view>

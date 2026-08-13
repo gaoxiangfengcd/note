@@ -1,0 +1,34 @@
+.agreement-page {
+  box-sizing: border-box;
+  height: 100vh;
+  padding: 36rpx 34rpx 72rpx;
+  background: #f7fbff;
+}
+.title {
+  color: #12324a;
+  font-size: 40rpx;
+  font-weight: 800;
+}
+.date {
+  margin-top: 12rpx;
+  color: #7a8792;
+  font-size: 24rpx;
+}
+.section {
+  margin-top: 30rpx;
+  padding: 26rpx;
+  border-radius: 16rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 22rpx rgba(41, 58, 74, 0.06);
+}
+.section-title {
+  color: #2384c9;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+.paragraph {
+  margin-top: 14rpx;
+  color: #334155;
+  font-size: 27rpx;
+  line-height: 1.75;
+}

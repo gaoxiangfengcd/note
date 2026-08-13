@@ -1,0 +1,90 @@
+.login-page {
+  min-height: 100vh;
+  padding: 96rpx 56rpx 64rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #eaf4ff 0%, #f7fbff 48%, #dbeeff 100%);
+}
+
+.brand-block { padding-top: 80rpx; }
+
+.brand-mark {
+  width: 112rpx;
+  height: 112rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28rpx;
+  background: #2384c9;
+  color: #ffffff;
+  font-size: 56rpx;
+  font-weight: 700;
+  box-shadow: 0 20rpx 44rpx rgba(23, 107, 135, 0.24);
+}
+
+.brand-name {
+  margin-top: 34rpx;
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #12324a;
+}
+
+.brand-desc {
+  margin-top: 18rpx;
+  color: #647789;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.login-actions { padding-bottom: 42rpx; }
+
+.phone-login-button {
+  width: 100%;
+  height: 96rpx;
+  border-radius: 48rpx;
+  background: #2384c9;
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20rpx 48rpx rgba(23, 107, 135, 0.28);
+}
+
+.phone-login-button::after { border: 0; }
+
+.agreement-row {
+  margin-top: 28rpx;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12rpx;
+  color: #7a8792;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.agreement-check {
+  width: 28rpx;
+  height: 28rpx;
+  margin-top: 4rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid #c8d2dc;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 20rpx;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.agreement-check.checked {
+  border-color: #2384c9;
+  background: #2384c9;
+}
+
+.agreement-copy { max-width: 560rpx; }
+.agreement-link { color: #2384c9; }

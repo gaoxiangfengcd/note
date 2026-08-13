@@ -1,0 +1,69 @@
+{
+  "description": "Clinical quick notes mini program",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "ignoreUploadUnusedFiles": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "coverView": false,
+    "showShadowRootInWxmlPanel": false,
+    "packNpmRelationList": []
+  },
+  "compileType": "miniprogram",
+  "condition": {},
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  },
+  "appid": "wxfdbfa5c1ae695906",
+  "libVersion": "3.16.1",
+  "packOptions": {
+    "ignore": [
+      {
+        "value": "assets/voice-record-icon.original.bak.png",
+        "type": "file"
+      },
+      {
+        "value": "server",
+        "type": "folder"
+      },
+      {
+        "value": "clinical_quick_notes.sql",
+        "type": "file"
+      },
+      {
+        "value": "README.md",
+        "type": "file"
+      },
+      {
+        "value": "\\.DS_Store$",
+        "type": "regexp"
+      }
+    ],
+    "include": [
+      {
+        "value": "custom-tab-bar/index.js",
+        "type": "file"
+      },
+      {
+        "value": "custom-tab-bar/index.json",
+        "type": "file"
+      },
+      {
+        "value": "custom-tab-bar/index.wxml",
+        "type": "file"
+      },
+      {
+        "value": "custom-tab-bar/index.wxss",
+        "type": "file"
+      }
+    ]
+  }
+}

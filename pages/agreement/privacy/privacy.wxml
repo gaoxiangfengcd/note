@@ -1,0 +1,39 @@
+<scroll-view class="agreement-page" scroll-y="true">
+  <view class="title">医好记隐私协议</view>
+  <view class="date">更新日期：2026年7月14日</view>
+
+  <view class="section">
+    <view class="section-title">一、我们收集的信息</view>
+    <view class="paragraph">为提供登录、待办记录、语音转文字、医学计算、收藏公式和反馈功能，医好记可能收集你的微信登录标识、手机号授权凭证、昵称头像、待办内容、床位信息、日期时间、语音识别结果、收藏记录和反馈内容。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">二、信息使用目的</view>
+    <view class="paragraph">上述信息仅用于账号识别、同步你的待办和收藏、改善语音记录体验、处理反馈和保障服务安全。医好记不会将你的个人信息用于与本产品无关的商业营销。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">三、医疗相关内容说明</view>
+    <view class="paragraph">你在医好记中录入的患者、床位、待办和医学计算内容由你自行负责管理。请避免录入不必要的敏感身份信息，并遵守所在机构关于患者隐私和医疗数据管理的要求。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">四、第三方能力</view>
+    <view class="paragraph">语音转文字可能使用微信同声传译 WechatSI 等微信开放能力；手机号登录使用微信提供的手机号授权能力。相关能力会按照微信平台规则处理必要数据。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">五、信息存储与保护</view>
+    <view class="paragraph">我们会采取合理措施保护你的信息安全。部分数据可能缓存在本机微信小程序存储中，服务端数据会用于跨设备或后续服务同步。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">六、你的权利</view>
+    <view class="paragraph">你可以在小程序内修改或删除待办内容、取消收藏、退出登录。如需删除账号相关数据或反馈隐私问题，可通过“我的-联系我们”与我们联系。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">七、联系我们</view>
+    <view class="paragraph">联系电话：17331230002。我们会在合理时间内处理你的隐私相关请求。</view>
+  </view>
+</scroll-view>

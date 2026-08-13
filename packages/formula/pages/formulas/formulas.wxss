@@ -1,0 +1,177 @@
+.fml-page {
+  min-height: 100vh;
+  padding: 24rpx 28rpx calc(36rpx + env(safe-area-inset-bottom));
+  background: #f4f7fb;
+  box-sizing: border-box;
+}
+
+.fml-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-bottom: 22rpx;
+}
+
+.fml-title {
+  color: #17283a;
+  font-size: 46rpx;
+  font-weight: 900;
+}
+
+.fml-sub {
+  color: #7d8da0;
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.fml-search-bar {
+  margin-bottom: 18rpx;
+}
+
+.fml-search-input-wrap {
+  height: 76rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 0 20rpx;
+  border-radius: 18rpx;
+  border: 1rpx solid #dce7f1;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.fml-search-icon {
+  color: #8ba0b4;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.fml-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 74rpx;
+  color: #17283a;
+  font-size: 27rpx;
+}
+
+.fml-search-clear {
+  width: 44rpx;
+  height: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #8ba0b4;
+  background: #eef5fb;
+  font-size: 30rpx;
+  line-height: 1;
+}
+
+.fml-cat-scroll {
+  width: 100%;
+  white-space: nowrap;
+  margin-bottom: 16rpx;
+}
+
+.fml-cat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56rpx;
+  margin-right: 12rpx;
+  padding: 0 20rpx;
+  border-radius: 999rpx;
+  color: #72839a;
+  background: #fff;
+  border: 1rpx solid #dce7f1;
+  font-size: 23rpx;
+  font-weight: 800;
+}
+
+.fml-cat.active {
+  color: #fff;
+  background: #2384c9;
+  border-color: #2384c9;
+}
+
+.fml-list {
+  height: calc(100vh - 260rpx - env(safe-area-inset-bottom));
+}
+
+.section-title {
+  padding: 18rpx 4rpx 12rpx;
+  color: #8a9aab;
+  font-size: 23rpx;
+  font-weight: 850;
+}
+
+.formula-row {
+  min-height: 122rpx;
+  margin-bottom: 16rpx;
+  padding: 22rpx 26rpx;
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  border-radius: 18rpx;
+  border: 1rpx solid #dfe7ef;
+  background: #fff;
+  box-shadow: 0 8rpx 20rpx rgba(30, 48, 70, 0.05);
+  box-sizing: border-box;
+}
+
+.formula-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.formula-name {
+  color: #17283a;
+  font-size: 31rpx;
+  font-weight: 900;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.formula-category {
+  margin-top: 10rpx;
+  color: #8495a8;
+  font-size: 25rpx;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.common-button {
+  flex: 0 0 auto;
+  width: 184rpx;
+  height: 64rpx;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999rpx;
+  color: #2a7ed8;
+  background: #fff;
+  border: 3rpx solid #5e9deb;
+  font-size: 25rpx;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.common-button::after {
+  border: 0;
+}
+
+.common-button.active {
+  color: #fff;
+  background: #2a7ed8;
+  border-color: #2a7ed8;
+}
+
+.fml-empty {
+  padding: 160rpx 20rpx;
+  color: #8a9aab;
+  font-size: 27rpx;
+  text-align: center;
+}

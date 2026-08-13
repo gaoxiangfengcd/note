@@ -1,0 +1,4 @@
+interface:
+  display_name: "临床小程序 MySQL"
+  short_description: "维护临床随手记小程序页面、Node API 和本地 MySQL 数据链路。"
+  default_prompt: "维护这个临床随手记微信小程序的页面功能，并按现有模式处理本地 MySQL、Node API、表结构、迁移和导出。"

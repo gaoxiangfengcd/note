@@ -1,0 +1,119 @@
+<view class="safe-page fm-page {{keyboardVisible ? 'keyboard-visible' : ''}}">
+  <view class="fm-hero">
+    <view class="fm-name-row">
+      <view class="fm-name">{{name}}</view>
+      <button class="fm-info-button" bindtap="showFormulaExplanation">!</button>
+    </view>
+    <view class="fm-summary">{{summary}}</view>
+    <view class="fm-hero-row">
+      <view class="fm-cat">{{category}}</view>
+      <view class="fm-common-button {{isCommon ? 'active' : ''}}" bindtap="toggleCommon">{{isCommon ? '取消常用' : '加入常用'}}</view>
+    </view>
+  </view>
+
+  <view class="fm-card">
+    <view class="fm-card-title">参数</view>
+    <block wx:for="{{inputs}}" wx:key="key">
+      <view class="fm-field">
+        <view class="fm-field-label">
+          <text>{{item.label}}</text>
+          <text wx:if="{{item.unit}}" class="fm-field-unit">{{item.unit}}</text>
+        </view>
+        <input
+          wx:if="{{item.type === 'number'}}"
+          class="fm-input"
+          type="digit"
+          placeholder="请输入"
+          value="{{values[item.key]}}"
+          data-key="{{item.key}}"
+          adjust-position="{{true}}"
+          cursor-spacing="180"
+          bindinput="onNumberInput"
+          bindfocus="onInputFocus"
+          bindblur="onInputBlur"
+        />
+        <view
+          wx:else
+        class="fm-picker-field {{selectIndex[item.key] < 0 ? 'placeholder' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="openOptionPicker"
+        >
+          <text>{{selectIndex[item.key] < 0 ? '请选择' : item.options[selectIndex[item.key]].label}}</text>
+          <text class="fm-picker-arrow">›</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="fm-actions">
+    <button class="fm-btn fm-btn-ghost" bindtap="reset">重置</button>
+  </view>
+
+  <view wx:if="{{error}}" class="fm-error">{{error}}</view>
+
+  <view wx:if="{{result}}" class="fm-result">
+    <view class="fm-result-title">计算结果</view>
+    <view class="fm-result-value">
+      <text class="fm-result-number">{{result.value}}</text>
+      <text wx:if="{{result.unit}}" class="fm-result-unit">{{result.unit}}</text>
+    </view>
+    <view wx:if="{{result.level}}" class="fm-result-level">{{result.level}}</view>
+    <view wx:if="{{result.interpretation}}" class="fm-result-explain">{{result.interpretation}}</view>
+    <view wx:if="{{result.formula}}" class="fm-result-formula">公式:{{result.formula}}</view>
+    <button class="fm-copy" bindtap="copyResult">复制结果</button>
+  </view>
+
+  <view class="fm-tip">
+    <text>提示:计算结果仅供临床辅助参考,具体诊疗以医生判断为准。</text>
+  </view>
+
+  <view wx:if="{{explainVisible && explanation}}" class="fm-modal-mask" bindtap="hideFormulaExplanation">
+    <view class="fm-modal" catchtap="noop">
+      <view class="fm-modal-head">
+        <view class="fm-modal-title">公式说明</view>
+        <view class="fm-modal-close" bindtap="hideFormulaExplanation">×</view>
+      </view>
+      <view class="fm-explain-row">
+        <text class="fm-explain-label">用途</text>
+        <text class="fm-explain-text">{{explanation.purpose}}</text>
+      </view>
+      <view class="fm-explain-row">
+        <text class="fm-explain-label">参数</text>
+        <text class="fm-explain-text">{{explanation.params}}</text>
+      </view>
+      <view class="fm-explain-row">
+        <text class="fm-explain-label">计算</text>
+        <text class="fm-explain-text">{{explanation.method}}</text>
+      </view>
+      <view class="fm-explain-row">
+        <text class="fm-explain-label">结果</text>
+        <text class="fm-explain-text">{{explanation.result}}</text>
+      </view>
+      <view wx:if="{{explanation.caution}}" class="fm-explain-row">
+        <text class="fm-explain-label">提示</text>
+        <text class="fm-explain-text">{{explanation.caution}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 选项自定义弹层(与待办日期选择器风格一致) -->
+  <view wx:if="{{optionPickerVisible}}" class="dp-mask" bindtap="cancelOptionPicker">
+    <view class="dp-panel" catchtap="noop">
+      <view class="dp-header">
+        <text class="dp-cancel" bindtap="cancelOptionPicker">取消</text>
+        <text class="dp-title">{{optionPickerLabel}}</text>
+        <text class="dp-confirm" bindtap="confirmOptionPicker">确定</text>
+      </view>
+      <picker-view
+        class="dp-picker"
+        indicator-class="dp-indicator"
+        value="{{optionPickerIndex}}"
+        bindchange="onOptionPickerChange"
+      >
+        <picker-view-column>
+          <view wx:for="{{optionPickerOptions}}" wx:key="value" class="dp-item">{{item.label}}</view>
+      </picker-view-column>
+      </picker-view>
+    </view>
+  </view>
+</view>
